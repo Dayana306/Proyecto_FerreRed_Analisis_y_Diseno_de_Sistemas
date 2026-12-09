@@ -84,7 +84,8 @@ public class Cliente {
 
     @Override
     public String toString() {
-        return nombres + " " + apellidos;
+        // Las empresas (RUC) guardan la razón social en nombres y no tienen apellidos
+        return (apellidos == null || apellidos.isBlank()) ? nombres : nombres + " " + apellidos;
     }
 
 }
