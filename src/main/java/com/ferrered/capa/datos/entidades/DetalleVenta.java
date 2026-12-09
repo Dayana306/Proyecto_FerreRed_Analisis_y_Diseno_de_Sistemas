@@ -15,7 +15,28 @@ public class DetalleVenta {
     private int idVenta;
     private int idProducto;
 
+    // ---- Campos de apoyo (NO son columnas de detalle_venta) ----
+    // Se usan para mostrar el carrito y el detalle en pantalla.
+    private String codigoBarras;
+    private String nombreProducto;
+
     public DetalleVenta() {
+    }
+
+    public String getCodigoBarras() {
+        return codigoBarras;
+    }
+
+    public void setCodigoBarras(String codigoBarras) {
+        this.codigoBarras = codigoBarras;
+    }
+
+    public String getNombreProducto() {
+        return nombreProducto;
+    }
+
+    public void setNombreProducto(String nombreProducto) {
+        this.nombreProducto = nombreProducto;
     }
 
     public int getIdDetalleVenta() {
