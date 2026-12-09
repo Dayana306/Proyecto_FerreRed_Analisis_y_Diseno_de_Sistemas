@@ -15,7 +15,37 @@ public class DetalleCompra {
     private int idCompra;
     private int idProducto;
 
+    // ---- Campos de apoyo (NO son columnas de detalle_compra) ----
+    // Se usan para mostrar el detalle en pantalla y avisar si el costo supera el precio de venta.
+    private String codigoBarras;
+    private String nombreProducto;
+    private BigDecimal precioVentaActual;
+
     public DetalleCompra() {
+    }
+
+    public String getCodigoBarras() {
+        return codigoBarras;
+    }
+
+    public void setCodigoBarras(String codigoBarras) {
+        this.codigoBarras = codigoBarras;
+    }
+
+    public String getNombreProducto() {
+        return nombreProducto;
+    }
+
+    public void setNombreProducto(String nombreProducto) {
+        this.nombreProducto = nombreProducto;
+    }
+
+    public BigDecimal getPrecioVentaActual() {
+        return precioVentaActual;
+    }
+
+    public void setPrecioVentaActual(BigDecimal precioVentaActual) {
+        this.precioVentaActual = precioVentaActual;
     }
 
     public int getIdDetalleCompra() {

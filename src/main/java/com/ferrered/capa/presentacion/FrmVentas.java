@@ -120,7 +120,7 @@ public class FrmVentas extends FrmBase {
     // ================================================================== armado de la vista
 
     private JPanel crearPanelCliente() {
-        JPanel p = new JPanel(new FlowLayout(FlowLayout.LEFT, 8, 0));
+        JPanel p = new JPanel(new WrapLayout(FlowLayout.LEFT, 8, 0));
         p.add(new JLabel("Cliente:"));
         lblCliente.setFont(lblCliente.getFont().deriveFont(Font.BOLD));
         lblCliente.setPreferredSize(new Dimension(320, 26));
@@ -133,7 +133,7 @@ public class FrmVentas extends FrmBase {
     }
 
     private JPanel crearPanelProducto() {
-        JPanel p = new JPanel(new FlowLayout(FlowLayout.LEFT, 8, 0));
+        JPanel p = new JPanel(new WrapLayout(FlowLayout.LEFT, 8, 0));
         txtCodigo.setFont(txtCodigo.getFont().deriveFont(20f));
         p.add(etiqueta("Código de barras (F2):", 'C', txtCodigo));
         p.add(txtCodigo);
@@ -152,7 +152,7 @@ public class FrmVentas extends FrmBase {
 
         JPanel p = new JPanel(new BorderLayout(0, 6));
         p.add(new JScrollPane(tabla), BorderLayout.CENTER);
-        JPanel abajo = new JPanel(new FlowLayout(FlowLayout.LEFT, 0, 0));
+        JPanel abajo = new JPanel(new WrapLayout(FlowLayout.LEFT, 0, 0));
         abajo.add(btnQuitar);
         p.add(abajo, BorderLayout.SOUTH);
         return p;
@@ -375,8 +375,8 @@ public class FrmVentas extends FrmBase {
         modelo.setRowCount(0);
         for (DetalleVenta d : venta.getDetalles()) {
             modelo.addRow(new Object[]{
-                    d.getCodigoBarras(), d.getNombreProducto(), d.getCantidad(),
-                    d.getPrecioUnitario(), d.getSubtotal()
+                d.getCodigoBarras(), d.getNombreProducto(), d.getCantidad(),
+                d.getPrecioUnitario(), d.getSubtotal()
             });
         }
         if (!venta.getDetalles().isEmpty()) {

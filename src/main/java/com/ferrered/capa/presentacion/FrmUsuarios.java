@@ -100,7 +100,7 @@ public class FrmUsuarios extends FrmBase {
     // ================================================================== armado de la vista
 
     private JPanel crearPanelBusqueda() {
-        JPanel p = new JPanel(new FlowLayout(FlowLayout.LEFT, 8, 0));
+        JPanel p = new JPanel(new WrapLayout(FlowLayout.LEFT, 8, 0));
         p.add(etiqueta("Buscar (nombre, usuario o DNI):", 'B', txtBuscar));
         p.add(txtBuscar);
         return p;
@@ -216,9 +216,9 @@ public class FrmUsuarios extends FrmBase {
         modelo.setRowCount(0);
         for (Usuario u : usuariosEnTabla) {
             modelo.addRow(new Object[]{
-                    u.getUsuario(), u.getNombres(), u.getApellidos(), u.getDni(),
-                    u.getRol() == null ? "" : u.getRol().getNombre(),
-                    u.isEstado() ? "Activo" : "Inactivo"
+                u.getUsuario(), u.getNombres(), u.getApellidos(), u.getDni(),
+                u.getRol() == null ? "" : u.getRol().getNombre(),
+                u.isEstado() ? "Activo" : "Inactivo"
             });
         }
     }
