@@ -98,7 +98,7 @@ public class FrmDevoluciones extends FrmBase {
     // ================================================================== armado de la vista
 
     private JPanel crearPanelSuperior() {
-        JPanel busqueda = new JPanel(new FlowLayout(FlowLayout.LEFT, 8, 0));
+        JPanel busqueda = new JPanel(new WrapLayout(FlowLayout.LEFT, 8, 0));
         busqueda.add(etiqueta("N.° de comprobante (ej. B001-00000001):", 'N', txtComprobante));
         busqueda.add(txtComprobante);
         busqueda.add(btnBuscar);
@@ -139,17 +139,17 @@ public class FrmDevoluciones extends FrmBase {
         rbTotal.setMnemonic('T');
         rbParcial.setMnemonic('P');
 
-        JPanel tipo = new JPanel(new FlowLayout(FlowLayout.LEFT, 8, 0));
+        JPanel tipo = new JPanel(new WrapLayout(FlowLayout.LEFT, 8, 0));
         tipo.add(new JLabel("Operación:"));
         tipo.add(rbTotal);
         tipo.add(rbParcial);
         tipo.add(new JLabel("   (en parcial, escriba las unidades en \"Cant. a devolver\")"));
 
-        JPanel motivo = new JPanel(new FlowLayout(FlowLayout.LEFT, 8, 0));
+        JPanel motivo = new JPanel(new WrapLayout(FlowLayout.LEFT, 8, 0));
         motivo.add(etiqueta("Motivo *:", 'M', txtMotivo));
         motivo.add(txtMotivo);
 
-        JPanel acciones = new JPanel(new FlowLayout(FlowLayout.RIGHT, 8, 0));
+        JPanel acciones = new JPanel(new WrapLayout(FlowLayout.RIGHT, 8, 0));
         JLabel lblTxtMonto = new JLabel("Monto a devolver (S/):");
         lblTxtMonto.setFont(lblTxtMonto.getFont().deriveFont(Font.BOLD, 16f));
         lblMonto.setFont(lblMonto.getFont().deriveFont(Font.BOLD, 22f));
@@ -222,8 +222,8 @@ public class FrmDevoluciones extends FrmBase {
         if (venta != null) {
             for (DetalleVenta d : venta.getDetalles()) {
                 modelo.addRow(new Object[]{
-                        d.getCodigoBarras(), d.getNombreProducto(), d.getCantidad(), d.getPrecioUnitario(),
-                        rbTotal.isSelected() ? d.getCantidad() : 0
+                    d.getCodigoBarras(), d.getNombreProducto(), d.getCantidad(), d.getPrecioUnitario(),
+                    rbTotal.isSelected() ? d.getCantidad() : 0
                 });
             }
         }

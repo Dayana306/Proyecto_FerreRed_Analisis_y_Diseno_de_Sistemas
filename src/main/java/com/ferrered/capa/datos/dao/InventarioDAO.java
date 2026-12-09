@@ -1,6 +1,7 @@
 package com.ferrered.capa.datos.dao;
 
 import com.ferrered.capa.datos.entidades.Inventario;
+import com.ferrered.capa.datos.entidades.Producto;
 import java.sql.Connection;
 import java.util.List;
 
@@ -23,6 +24,11 @@ public interface InventarioDAO {
 
     boolean actualizarStockMinimo(int idProducto, int stockMinimo) throws Exception;
 
-    /** CUS-03: productos con stock_actual <= stock_minimo (vista_stock_minimo). */
-    List<Object[]> listarAlertasStock(String filtroNombre, Integer idCategoria) throws Exception;
+    /**
+     * CUS-03: productos activos con stock_actual <= stock_minimo (vista_stock_minimo).
+     * Cada Producto trae stockActual, stockMinimo, nombreCategoria y sus precios.
+     * @param filtroNombre texto a buscar en nombre o código (null = todos)
+     * @param idCategoria  categoría (null o 0 = todas)
+     */
+    List<Producto> listarAlertasStock(String filtroNombre, Integer idCategoria) throws Exception;
 }

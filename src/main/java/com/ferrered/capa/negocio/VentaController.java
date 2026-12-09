@@ -58,9 +58,9 @@ public class VentaController {
 
     public Venta nuevaVenta() {
         Venta v = new Venta();
-        v.setSubtotal(BigDecimal.ZERO);
-        v.setImpuesto(BigDecimal.ZERO);
-        v.setTotal(BigDecimal.ZERO);
+        v.setSubtotal(BigDecimal.ZERO.setScale(2));
+        v.setImpuesto(BigDecimal.ZERO.setScale(2));
+        v.setTotal(BigDecimal.ZERO.setScale(2));
         return v;
     }
 

@@ -103,7 +103,7 @@ public class FrmProductos extends FrmBase {
     // ================================================================== armado de la vista
 
     private JPanel crearPanelBusqueda() {
-        JPanel p = new JPanel(new FlowLayout(FlowLayout.LEFT, 8, 0));
+        JPanel p = new JPanel(new WrapLayout(FlowLayout.LEFT, 8, 0));
         p.add(etiqueta("Buscar (nombre o código):", 'B', txtBuscar));
         p.add(txtBuscar);
         p.add(new JLabel("Categoría:"));
@@ -217,8 +217,8 @@ public class FrmProductos extends FrmBase {
             modelo.setRowCount(0);
             for (Producto p : productosEnTabla) {
                 modelo.addRow(new Object[]{
-                        p.getCodigoBarras(), p.getNombre(), p.getNombreCategoria(),
-                        p.getPrecioCompra(), p.getPrecioVenta(), p.getStockActual(), p.getStockMinimo()
+                    p.getCodigoBarras(), p.getNombre(), p.getNombreCategoria(),
+                    p.getPrecioCompra(), p.getPrecioVenta(), p.getStockActual(), p.getStockMinimo()
                 });
             }
         } catch (Exception ex) {
